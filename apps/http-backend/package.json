@@ -18,7 +18,8 @@
   },
   "devDependencies": {
     "@repo/backend-common":"workspace:*",
-    "@repo/common":"workspace:*"
+    "@repo/common":"workspace:*",
+    "@repo/db": "workspace:*"
   },
   "author": "",
   "license": "ISC"
