@@ -3,7 +3,7 @@ import jwt from 'jsonwebtoken';
 import { JWT_SECRET } from '@repo/backend-common/config';
 import { middleware } from './middleware';
 import { CreateRoomSchema, CreateUserSchema } from "@repo/common/types";
-import { prismaClient } from "@repo/db/client";
+import { prisma } from "@repo/db";
 import e from 'express';
 
 const app = express();
@@ -18,7 +18,7 @@ app.post("/signup", async (req, res) => {
     }
     try{
 
-        await prismaClient.user.create({
+        await prisma.user.create({
             data:{
                 email: parsedData.data?.username,
                 name: parsedData.data?.name,
